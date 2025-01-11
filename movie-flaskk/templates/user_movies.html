@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User - Movies</title>
+</head>
+<body>
+    <h1>Movies</h1>
+    <ul>
+        {% for movie in movies %}
+            <li>{{ movie.title }} ({{ movie.genre }}) - Available Tickets: {{ movie.tickets_available }}
+                <form method="POST" action="/movies/{{ movie.id }}/book">
+                    <input type="text" name="user_name" placeholder="Your Name" required>
+                    <button type="submit">Book Ticket</button>
+                </form>
+                <form method="POST" action="/movies/{{ movie.id }}/cancel">
+                    <input type="text" name="user_name" placeholder="Your Name" required>
+                    <button type="submit">Cancel Ticket</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
